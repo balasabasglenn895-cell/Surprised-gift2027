@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b2c">
+<title>A Little Christmas Surprise 🎄</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow-x: hidden; display: grid; place-items: center;
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #fff;
+    background: radial-gradient(circle at top, #28664a 0, #123b2c 48%, #071e19 100%);
+    transition: background 1s ease;
+  }
+  .snow, .snow::before, .snow::after {
+    position: fixed; inset: -100px; pointer-events: none; content: "";
+    background-image:
+      radial-gradient(3px 3px at 40px 60px, #fff 99%, transparent),
+      radial-gradient(2px 2px at 120px 180px, #fff 99%, transparent),
+      radial-gradient(3px 3px at 220px 100px, #fff 99%, transparent),
+      radial-gradient(2px 2px at 300px 250px, #fff 99%, transparent);
+    background-size: 350px 350px; opacity: .55; animation: snow 14s linear infinite;
+  }
+  .snow::before { animation-duration: 20s; transform: scale(1.4); opacity: .35; }
+  .snow::after { animation-duration: 26s; transform: scale(1.8); opacity: .2; }
+  @keyframes snow { to { transform: translateY(350px); } }
+
+  .wrap { width: min(92vw, 480px); text-align: center; padding: 28px 22px; position: relative; z-index: 1; }
+  .eyebrow { letter-spacing: 4px; font-size: .72rem; color: #f7d98b; font-weight: 800; }
+  h1 {
+    font-family: Georgia, serif; font-size: clamp(2.2rem, 9vw, 3.6rem);
+    line-height: 1.05; margin: 14px 0; color: #fff2cf; text-shadow: 0 4px 24px #0005;
+  }
+  p { color: #e6f4e9; line-height: 1.6; }
+  .card {
+    margin: 24px auto 0; padding: 28px 22px; border: 1px solid #ffffff35; border-radius: 28px;
+    background: linear-gradient(145deg, #ffffff20, #ffffff09); backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px #0005;
+  }
+  button {
+    border: 0; border-radius: 999px; padding: 16px 30px; font-size: 1rem; font-weight: 900;
+    color: #173b2d; background: linear-gradient(135deg, #ffe8a8, #d9ad55);
+    cursor: pointer; box-shadow: 0 8px 24px #0004; transition: transform .2s;
+  }
+  button:active { transform: scale(.96); }
+  .hint { font-size: .82rem; color: #d5e8dc; margin-top: 16px; }
+  .picture { display: none; margin: 22px auto 0; animation: pop .65s cubic-bezier(.2,1.5,.5,1) both; }
+  .picture.show { display: block; }
+  .surprise-photo {
+    width: 100%; max-width: 300px; max-height: 380px; object-fit: cover;
+    border-radius: 22px; display: block; margin: auto;
+    box-shadow: 0 12px 30px #0005; border: 3px solid #fff8;
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(.35) rotate(-12deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  .message { font-size: 1.15rem; font-weight: 700; color: #fff2cf; margin: 18px 0 0; }
+  .after { display: none; }
+  body.changed { background: radial-gradient(circle at top, #70516b, #35263f 55%, #171321); }
+  body.changed .card { border-color: #ffffff55; background: linear-gradient(145deg, #ffffff25, #ffffff0c); }
+  body.changed h1 { color: #ffe5f0; }
+  body.changed .eyebrow { color: #ffd1e2; }
+  body.changed button { background: linear-gradient(135deg, #ffe0ec, #f2a9c8); color: #542d43; }
+  body.changed .before { display: none; }
+  body.changed .after { display: block; animation: pop .6s both; }
+  .plead { font-size: 5rem; line-height: 1.2; filter: drop-shadow(0 8px 15px #0003); }
+  .tiny { font-size: .9rem; color: #ffe6f0; }
+  .lights { font-size: 1.5rem; letter-spacing: 8px; color: #ffe59a; }
+</style>
+</head>
+<body>
+<div class="snow"></div>
+
+<main class="wrap">
+  <div class="eyebrow">A LITTLE CHRISTMAS SURPRISE</div>
+
+  <h1 class="before">Merry Christmas! 🎄</h1>
+  <h1 class="after">Wait… please 🥺</h1>
+
+  <div class="card">
+    <div class="before">
+      <div class="lights">✦ ✧ ✦</div>
+      <p>Someone has a little surprise for you.<br>Ready to see it?</p>
+
+      <button id="tapButton" type="button">TAP ME 🎁</button>
+      <div class="hint">Go on… tap the button ✨</div>
+
+      <div class="picture" id="picture">
+        <!-- Put your photo in the same folder as this HTML file.
+             Name the photo: surprise.jpg
+             If your photo is PNG, change the filename below to surprise.png. -->
+        <img src="surprise.jpg" alt="My Christmas surprise" class="surprise-photo"
+             onerror="this.style.display='none'; document.getElementById('photoError').style.display='block';">
+        <p id="photoError" style="display:none;color:#ffe6b0;font-size:.9rem;">
+          Picture not found. Please place your photo beside this HTML file and name it surprise.jpg.
+        </p>
+        <div class="message">A little Christmas magic just for you! ❤️</div>
+      </div>
+    </div>
+
+    <div class="after">
+      <div class="plead">🥺</div>
+      <h2 style="font-family:Georgia,serif;color:#ffe5f0">Ayaw sa bi…</h2>
+      <p class="tiny">Please, one more chance? Don't leave me hanging. 🥹</p>
+      <button id="againButton" type="button">TAP ME AGAIN 💗</button>
+    </div>
+  </div>
+
+  <p class="hint">Made with a little Christmas love ❤️</p>
+</main>
+
+<script>
+  const tapButton = document.getElementById('tapButton');
+  const againButton = document.getElementById('againButton');
+  const picture = document.getElementById('picture');
+
+  tapButton.addEventListener('click', () => {
+    picture.classList.add('show');
+    document.body.classList.add('changed');
+  });
+
+  againButton.addEventListener('click', () => {
+    document.body.classList.remove('changed');
+    picture.classList.remove('show');
+  });
+</script>
+</body>
+</html>
